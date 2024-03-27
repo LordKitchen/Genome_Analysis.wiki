@@ -49,8 +49,38 @@ This project is based on the paper "Systems biology of industrial oxytetracyclin
 
 ## Time Management Plan
 
-Designated times in hours are mainly meant to estimate the amount of time personally dedicated to a step. This could include running times, waiting times , calibration of settings and github documentation. The dates are the more specific indicator when work should be done on each step, longer steps such as running and queueing can often just be relegated during periods when I am personally busy or asleep.
+Designated times in hours are mainly meant to estimate the amount of time personally dedicated to a step. This could include running times, waiting times , calibration of settings and github documentation. In the future, I might simply rewrite the estimated time to merely indicate the time I should feed into the .sh file for running a pipeline. The dates are the more specific indicator when work should be done on each step, longer steps such as running and queueing can often just be relegated during periods when I am personally busy or asleep. In the time table, * indicates a moderate bottleneck and ** indicates a major bottleneck. This means that I should be prepared to dedicate additional time to these tasks as they might be complicated and/or time-consuming. 
 
 ### Rough estimates for each step
 
+| Day   | Step                        | Software         | Estimated Time | Status |
+|-------|-----------------------------|------------------|----------------|--------|
+| 28/03 | Project Plan                | GitHub           | 8h             |        |
+| 01/04 | Quality Control Illumina 1  | FastQC           | 2h             |        |
+| 02/04 | Illumina Trimming           | Trimmomatic      | 3h             |        |
+| 02/04 | Quality Control Illumina 2  | FastQC           | 2h             |        |
+| 05/04 | Nanopore Assembly           | Flye             | 16h            |        |
+| 06/04 | Polishing **                | Pilon            | 5h             |        |
+| 06/04 | Assembly Evaluation         | QUAST mummerplot | 2h             |        |
+| 08/04 | DEADLINE Assembly           | Github           | 4h             |        |
+| 09/04 | Annotation                  | PROKKA           | 4h             |        |
+| 12/04 | Mapping      **             | BWA              | 10h            |        |
+| 12/04 | Read Counting **            | HTseq            | 4h             |        |
+| 16/04 | DE analysis    *            | DESeq2-R         | 8h             |        |
+| 19/04 | Comparative Genomics        | BLASTn           | 3h             |        |
+| 02/05 | DEADLINE Mapping            | Github           | 5h             |        |
+| 06/05 | DEADLINE Counting           | Github           | 5h             |        |
+| 08/05 | DEADLINE DE                 | Github           | 5h             |        |
 
+## Data Management Plan
+
+- data
+   - trimming
+     - metadata
+     - temporary_files
+     - main_output
+       - HP126_DNA_trimmomatic_forward_paired_2024-04-02.fastq.gz
+       - DV3_DNA_trimmomatic_reverse_paired_2024-04-02.fastq.gz
+     - secondary_output
+       - HP126_DNA_trimmomatic_secondary_output.file
+    - assembly
