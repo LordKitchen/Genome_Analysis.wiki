@@ -30,9 +30,9 @@ This project is based on the paper "Systems biology of industrial oxytetracyclin
       A[Nanopore DNA]-- FastQ -->B(De novo Assembly / Fly);
       B -- Fasta --> C(Polishing / Pilon);
       C -- Fasta --> D(Annotation / PROKKA);
-      C -- Fasta --> E( Assembly Evaluation / QUAST and Mummerplot);
+      C -- Fasta ----> E( Assembly Evaluation / QUAST and Mummerplot);
       C -- Fasta --> F(Mapping / BWA);
-      F -- SAM -->G(Feature count / HTseq);
+      F -- BAM -->G(Feature count / HTseq);
       G -- Table of counts -->H(Differential Expression Analysis / DESeq2-R);
       I[Illumina DNA] -- FastQ --> J(Quality control / FastQC);
       J -- Quality controlled FastQ--> K(Trimming / Trimmomatic);
@@ -41,11 +41,16 @@ This project is based on the paper "Systems biology of industrial oxytetracyclin
       Y -- BAM --> C
       M[Illumina RNA] -- FastQ --> F;
       C -- Fasta --> N(Synteny Comparison / BLASTn);
+      D -- gff -->G;
+      E --> U[Several files, including plots];
+      D --> V[Several files, including .gff];
+
 ```
 
 ## Time Management Plan
 
-### Rough estimates for each step
+Designated times in hours are mainly meant to estimate the amount of time personally dedicated to a step. This could include running times, waiting times , calibration of settings and github documentation. The dates are the more specific indicator when work should be done on each step, longer steps such as running and queueing can often just be relegated during periods when I am personally busy or asleep.
 
+### Rough estimates for each step
 
 
