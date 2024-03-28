@@ -74,6 +74,8 @@ Designated times in hours are mainly meant to estimate the amount of time person
 
 ## Data Management Plan
 
+### Data structure example
+
 - data
    - trimming
      - metadata
@@ -86,4 +88,28 @@ Designated times in hours are mainly meant to estimate the amount of time person
        - DV3_DNA_trimmomatic_reverse_paired_2024-04-02.fastq.gz
      - secondary_output
        - HP126_DNA_trimmomatic_secondary_output_2024-04-02.file
+     - input_data
+     - README.md
     - assembly
+
+### Explanation
+
+The main file for the data is a folder called "data". Underneath it are folders for each step of the project. Each of these folders contains a folder for metadata, temporary files (all files that are automatically deleted by the program upon finishing), the main output (defined as those output files which will be used further down the pipeline or analysis), the secondary output (defined as the remaining output files), the input data (mainly so that no accident befalls the output data from a previous step) and a folder for the scripts. There should preferably be a readme file to explain parts that could be easy to forget, such as the naming of output files from several failed or experimemtal runs that I might still want to keep stored, as the information would otherwise make an overwhelmingly long output file name. 
+
+Unless part of a name, such as HP126 or DNA, no capital letters will be used in file or folder naming. The name of all files has to begin with a descriptor of which mutant is employed and whether it is DNA or RNA data. This means that unless required otherwise, all files will begin with "HP126_DNA" etc. The body of the name should preferably contain which software was used and exactly what the data depicts and contains. The date should be contained at the end of the name.
+
+### Storage and Backup plan
+
+Storage will be in four locations
+- UPPMAX user storage
+- Github
+- Personal hard drive
+- UPPMAX shared storage
+
+With the UPPMAX user storage containing the master copy which is supposed to be the most up-to-date. All files except those approaching a size in the hundreds of MB are stored there, larger files are stored in the UPPMAX shared storage and accessed remotely.
+
+After every .sh script is executed, the updated script will be pushed to Github, which contains the full file-system but is coded to ignore any moderately large file. Github is mainly for storing script versions. 
+
+Upon a finished step of the analysis plan above, the entire master database is copied over to a personal harddrive. This has no version control and includes even the larger files not present in the UPPMAX user storage.
+
+IF contents on the master copy are irrevocably lost, the latest versions from Github should be pulled, if available. Otherwise, the hard drive copy of the lost files should be uploaded to the UPPMAX storage.
