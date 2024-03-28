@@ -83,6 +83,7 @@ Designated times in hours are mainly meant to estimate the amount of time person
      - scripts
        - HP126_DNA_trimmomatic_script_2024-04-02.sh
        - DV3_DNA_trimmomatic_script_2024-04-02.sh
+       - error.log
      - main_output
        - HP126_DNA_trimmomatic_forward_paired_2024-04-02.fastq.gz
        - DV3_DNA_trimmomatic_reverse_paired_2024-04-02.fastq.gz
@@ -94,7 +95,7 @@ Designated times in hours are mainly meant to estimate the amount of time person
 
 ### Explanation
 
-The main file for the data is a folder called "data". Underneath it are folders for each step of the project. Each of these folders contains a folder for metadata, temporary files (all files that are automatically deleted by the program upon finishing), the main output (defined as those output files which will be used further down the pipeline or analysis), the secondary output (defined as the remaining output files), the input data (mainly so that no accident befalls the output data from a previous step) and a folder for the scripts. There should preferably be a readme file to explain parts that could be easy to forget, such as the naming of output files from several failed or experimemtal runs that I might still want to keep stored, as the information would otherwise make an overwhelmingly long output file name. 
+The main file for the data is a folder called "data". Underneath it are folders for each step of the project. Each of these folders contains a folder for metadata, temporary files (all files that are automatically deleted by the program upon finishing), the main output (defined as those output files which will be used further down the pipeline or analysis), the secondary output (defined as the remaining output files), the input data (mainly so that no accident befalls the output data from a previous step) and a folder for the scripts (which also contains space for error files). There should preferably be a readme file to explain parts that could be easy to forget, such as the naming of output files from several failed or experimemtal runs that I might still want to keep stored, as the information would otherwise make an overwhelmingly long output file name. If separate outputs cannot be specified, all output goes to main_output, with the less relevant output files manually sorted to their corresponding directories.
 
 Unless part of a name, such as HP126 or DNA, no capital letters will be used in file or folder naming. The name of all files has to begin with a descriptor of which mutant is employed and whether it is DNA or RNA data. This means that unless required otherwise, all files will begin with "HP126_DNA" etc. The body of the name should preferably contain which software was used and exactly what the data depicts and contains. The date should be contained at the end of the name.
 
