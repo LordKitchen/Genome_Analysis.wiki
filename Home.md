@@ -78,9 +78,12 @@ Designated times in hours are mainly meant to estimate the amount of time person
    - trimming
      - metadata
      - temporary_files
+     - scripts
+       - HP126_DNA_trimmomatic_script_2024-04-02.sh
+       - DV3_DNA_trimmomatic_script_2024-04-02.sh
      - main_output
        - HP126_DNA_trimmomatic_forward_paired_2024-04-02.fastq.gz
        - DV3_DNA_trimmomatic_reverse_paired_2024-04-02.fastq.gz
      - secondary_output
-       - HP126_DNA_trimmomatic_secondary_output.file
+       - HP126_DNA_trimmomatic_secondary_output_2024-04-02.file
     - assembly
