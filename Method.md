@@ -55,9 +55,12 @@ A FastQC to MultiQC pipeline was employed to quickly obtain a MultiQC evaluation
 
 #Name of the output directory inside main_output
 OUTPUT=trim_20_min_70
+
 #Runs fastqc, takes all files from input data and outputs html and zip in designated out.
 fastqc ../input_data/* -o ../main_output/$OUTPUT
+
 #Multiqc takes the output zip files and makes its own output to the same directory. -f overrides old names.
+
 multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
 
 ![fastqc_sequence_length_distribution_plot (1)](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/1fda9852-d3f5-4066-a6d3-7295c1ea6edf)
