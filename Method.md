@@ -40,13 +40,21 @@ MINLEN:70
 The main issue to obtaining the ideal trimmed reads mentioned above are the reverse reads, which are of poorer quality. Trimming with a quality treshold of 20 results in the majority of trimmed reverse reads having a length between 200-250 which is shorter than 300. While it was possible to lower the quality treshold to 15, or 10, I did not find it worth sacrificing read quality for slightly longer reverse reads. The minlen parameter was preferred at approximately 200 bp, but it somehow greatly reduced the amount of available paired reads of a length close to 300bp in exchange for more unpaired reads - which will not actually be used for anything. Therefore my optimum was decided on a minlen of 70 - mainly to remove any exceedingly short reads. All other settings such as slidingwindow were left as defeault indicated by the trimmomatic documentation.
 
 Input Read Pairs: 1073650
+
 Both Surviving Reads: 982975
+
 Both Surviving Read Percent: 91.55
+
 Forward Only Surviving Reads: 68672
+
 Forward Only Surviving Read Percent: 6.40
+
 Reverse Only Surviving Reads: 5753
+
 Reverse Only Surviving Read Percent: 0.54
+
 Dropped Reads: 16250
+
 Dropped Read Percent: 1.51
 
 ## Trim quality control
@@ -54,9 +62,11 @@ Dropped Read Percent: 1.51
 A FastQC to MultiQC pipeline was employed to quickly obtain a MultiQC evaluation of the trimmed reads.
 
 #Name of the output directory inside main_output
+
 OUTPUT=trim_20_min_70
 
 #Runs fastqc, takes all files from input data and outputs html and zip in designated out.
+
 fastqc ../input_data/* -o ../main_output/$OUTPUT
 
 #Multiqc takes the output zip files and makes its own output to the same directory. -f overrides old names.
