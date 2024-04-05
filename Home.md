@@ -55,11 +55,11 @@ Designated times in hours are mainly meant to estimate the amount of time person
 
 | Day   | Step                        | Software         | Estimated Time | Status |
 |-------|-----------------------------|------------------|----------------|--------|
-| 28/03 | Project Plan                | GitHub           | 8h             |        |
-| 01/04 | Quality Control Illumina 1  | FastQC           | 2h             |        |
-| 02/04 | Illumina Trimming           | Trimmomatic      | 3h             |        |
-| 02/04 | Quality Control Illumina 2  | FastQC           | 2h             |        |
-| 05/04 | Nanopore Assembly           | Flye             | 16h            |        |
+| 28/03 | Project Plan                | GitHub           | 8h             |Complete       |
+| 01/04 | Quality Control Illumina 1  | FastQC           | 2h             |   Complete     |
+| 02/04 | Illumina Trimming           | Trimmomatic      | 3h             | Complete       |
+| 02/04 | Quality Control Illumina 2  | FastQC           | 2h             | Complete        |
+| 05/04 | Nanopore Assembly           | Flye             | 16h            | Complete       |
 | 06/04 | Polishing **                | Pilon            | 5h             |        |
 | 06/04 | Assembly Evaluation         | QUAST mummerplot | 2h             |        |
 | 08/04 | DEADLINE Assembly           | Github           | 4h             |        |
