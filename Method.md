@@ -6,10 +6,66 @@
 There are 4 initial FastQ files containing the Illumina reads for the two investigated mutants in the paper.
 - HP126 forward reads
 - HP126 reverse reads
-- DV3 leading reads
+- DV3 forward reads
 - DV3 reverse reads
 
 Each of these was quality controlled using FastQC 0.11.9 with the command script with the UPPMAX supercomputer.
 fastqc /crex/proj/uppmax2024-2-7/Genome_Analysis/2_Beganovic_2023/DNA_reads/short_reads/SRR24413065_1.fastq.gz -o ../main_output/HP126_DNA_fastqc_1_attempt/
 
-![](https://drive.google.com/file/d/1THuLU16TqjrAUcalYqmRbdGcWL--dHFF/view?usp=drive_link)
+
+![wld,f](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/98bbd66e-065a-42b2-a1a5-e4d76332d266)
+
+![lfolfv](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/3415aa54-33af-4849-91ca-30626adb2f2b)
+
+*Figure 1: Quality scores for the DV3 forward reads (above) and DV3 reverse reads (lower).*
+
+These scores are the main way to determine how the trimmomatic trimming should proceed. My priorities for the trimming are to obtain as many reads as possible with a length close to the original 300 bp and also a quality above 20.
+
+## Trimmomatic Trimming
+
+The 4 initial files were input into trimmomatic 0.39 and trimmed. Since the paper specifies that the TruSeq primers were used, the default Illuminaclip TruSeq2 package was utilized. Since both DV3 and HP126 variants performed nearly identically in FastQC, they were trimmed using the same parameters.
+
+trimmomatic PE \
+-threads 2 \
+-trimlog ../secondary_output/HP126_trimlog.log \
+-summary ../secondary_output/HP126_summary_trimmomatic.txt \
+$PROJDIR/SRR24413065_1.fastq.gz $PROJDIR/SRR24413065_2.fastq.gz \
+../main_output/HP126_DNA_trimmomatic_forward_paired.fastq.gz ../main_output/HP126_DNA_trimmomatic_forward_unpaired.fastq.gz ../main_output/HP126_DNA_trimmomatic_reverse_paired.fastq.gz ../main_output/HP126_DNA_trimmomatic_reverse_unpaired.fastq.gz \
+ILLUMINACLIP:TruSeq2-PE.fa:2:30:10 \
+LEADING:20 \
+TRAILING:20 \
+SLIDINGWINDOW:4:20 \
+MINLEN:70
+
+The main issue to obtaining the ideal trimmed reads mentioned above are the reverse reads, which are of poorer quality. Trimming with a quality treshold of 20 results in the majority of trimmed reverse reads having a length between 200-250 which is shorter than 300. While it was possible to lower the quality treshold to 15, or 10, I did not find it worth sacrificing read quality for slightly longer reverse reads. The minlen parameter was preferred at approximately 200 bp, but it somehow greatly reduced the amount of available paired reads of a length close to 300bp in exchange for more unpaired reads - which will not actually be used for anything. Therefore my optimum was decided on a minlen of 70 - mainly to remove any exceedingly short reads. All other settings such as slidingwindow were left as defeault indicated by the trimmomatic documentation.
+
+Input Read Pairs: 1073650
+Both Surviving Reads: 982975
+Both Surviving Read Percent: 91.55
+Forward Only Surviving Reads: 68672
+Forward Only Surviving Read Percent: 6.40
+Reverse Only Surviving Reads: 5753
+Reverse Only Surviving Read Percent: 0.54
+Dropped Reads: 16250
+Dropped Read Percent: 1.51
+
+## Trim quality control
+
+A FastQC to MultiQC pipeline was employed to quickly obtain a MultiQC evaluation of the trimmed reads.
+
+#Name of the output directory inside main_output
+OUTPUT=trim_20_min_70
+#Runs fastqc, takes all files from input data and outputs html and zip in designated out.
+fastqc ../input_data/* -o ../main_output/$OUTPUT
+#Multiqc takes the output zip files and makes its own output to the same directory. -f overrides old names.
+multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
+
+![fastqc_sequence_length_distribution_plot (1)](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/1fda9852-d3f5-4066-a6d3-7295c1ea6edf)
+
+*Figure 2: Shows the length distribution after trimming for all the 8 files. The main reads visible in the graph are the paired reads, the unpaired reads are too rare to be clearly distinguishable from 0.*
+
+
+
+
+
+
