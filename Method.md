@@ -77,6 +77,46 @@ multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
 
 *Figure 2: Shows the length distribution after trimming for all the 8 files. The main reads visible in the graph are the paired reads, the unpaired reads are too rare to be clearly distinguishable from 0.*
 
+# Genome Assembly
+
+## De novo assembly of nanopore reads
+
+The Oxford nanopore reads for HP126 and DV3 were assembled using Flye 2.9.1 with the default settings for assembling a non HQ nanopore sequence (<20% error) https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md. The command used was:
+
+flye --nano-raw $PROJDIR/SRR24413080.fastq.gz --out-dir ../main_output/ --threads 2
+
+This output an assembly fasta file for each variant.
+
+## Polishing of assembly using Pilon
+
+### Alignment of Illumina reads to assembly
+
+The forward and reverse paired Illumina reads from the trimming step were aligned to the nanopore assembly using BWA 0.7.17.
+
+bwa index ../input_data/HP126_flye_assembly.fasta
+
+bwa mem ../input_data/HP126_flye_assembly.fasta ../input_data/HP126_DNA_trimmomatic_forward_paired.fastq.gz ../input_data/HP126_DNA_trimmomatic_reverse_paired.fastq.gz > ../temp_files/HP126_bwa_alignment.sam
+
+The aligned sam file was then converted to a sorted bam file using samtools 1.19 which can be used for Pilon polishing.
+
+samtools view -b ../temp_files/HP126_bwa_alignment.sam > ../temp_files/HP126_bwa_alignment.bam
+
+samtools sort ../temp_files/HP126_bwa_alignment.bam -o ../temp_files/HP126_bwa_alignment_sorted.bam
+
+samtools index ../temp_files/HP126_bwa_alignment_sorted.bam
+
+### Pilon
+
+Pilon 1.24 was used to polish the initial nanopore assembly with the help of the sorted bam file containing the alignment between the Illumina reads and the nanopore assembly. The bam file was specified as --frags since the alignment consists of fragment paired-end alignments made using BWA. Since the input files are from prokaryotes and fairly standard in format along with having good quality, no additional settings were used for Pilon. https://github.com/broadinstitute/pilon/wiki/Requirements-&-Usage
+
+java -jar $PILON_HOME/pilon.jar --genome ../input_data/HP126_flye_assembly.fasta --frags ../temp_files/HP126_bwa_alignment_sorted.bam --output ../main_output/HP126 --threads 2
+
+A quick preliminary quality control was made for both the HP126 and DV3 polished assemblies. They were compared with the initially provided reference genomes using BLASTn. Both comparisons yielded a 99% identity and an E-value of 0. Indicating that the assembly may be of high quality.
+
+
+
+
+
 
 
 
