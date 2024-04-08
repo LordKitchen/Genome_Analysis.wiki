@@ -60,11 +60,11 @@ Designated times in hours are mainly meant to estimate the amount of time person
 | 02/04 | Illumina Trimming           | Trimmomatic      | 3h             | Complete       |
 | 02/04 | Quality Control Illumina 2  | FastQC           | 2h             | Complete        |
 | 05/04 | Nanopore Assembly           | Flye             | 16h            | Complete       |
-| 06/04 | Polishing **                | Pilon            | 5h             |        |
-| 06/04 | Assembly Evaluation         | QUAST mummerplot | 2h             |        |
+| 06/04 | Polishing **                | Pilon            | 5h             |  Complete      |
+| 06/04 | Assembly Evaluation         | QUAST mummerplot | 2h             |  Complete     |
 | 08/04 | DEADLINE Assembly           | Github           | 4h             |        |
-| 09/04 | Annotation                  | PROKKA           | 4h             |        |
-| 12/04 | Mapping      **             | BWA              | 10h            |        |
+| 09/04 | Annotation                  | PROKKA           | 4h             |     Complete   |
+| 12/04 | RNA Mapping      **             | BWA              | 10h            |        |
 | 12/04 | Read Counting **            | HTseq            | 4h             |        |
 | 16/04 | DE analysis    *            | DESeq2-R         | 8h             |        |
 | 19/04 | Comparative Genomics        | BLASTn           | 3h             |        |
