@@ -140,6 +140,59 @@ python /sw/bioinfo/quast/5.0.2/rackham/bin/quast.py \
 -t 2 \
 ../input_data/HP126.fasta
 
+Some choice statistics for the QUAST output were:
+
+HP126:
+N50 = 6.9 Mbp, total length = 8.7 Mbp
+L50 = 1
+#Contigs = 4
+#Misassemblies = 0
+#Mismatches per 100 kbp = 0.23
+
+DV3:
+N50 = 7 Mbp, total length = 8.7 Mbp
+L50 = 1
+#Contigs = 4
+#Misassemblies = 0
+#Mismatches per 100 kbp = 0.18
+
+### Evaluation
+Both mummerplots show good and contigous alignments with their respective references, there are some interesting differences between HP126 and DV3, such as there not any match in the second longest contig. This is, however, not visible on the QUAST report where all contigs are aligned correctly for both HP126 and DV3.
+
+The reports show very good N50 and L50 values for both assemblies, along with no misassemblies and a very low density of mismatches. A difference between HP126 and DV3 here is that the genome fraction for HP126 is 90.5%, while it is 80.8 % for DV3.
+
+Combined with the earlier preliminary BLASTn alignment done, these results indicate that the assembly was done correctly, especially in regards to generating a comparable assembly to that of the article. 
+
+# Annotation
+
+PROKKA 1.45-5b58020 was used to annotate the Pilon assemblies. Default settings were used as the organisms are bacteria and not model organisms. Furthermore, the data is of high quality for both strains, so no extra settings were required.
+
+prokka \
+--outdir ../main_output/ \
+--force \
+--prefix HP126_ \
+../input_data/HP126_assembly.fasta
+
+# RNA Mapping
+
+Each strain has three transcriptomic analysis results, in two files for each, one forward and one reverse. These are Illumina short reads for RNA. Each of the Illumina files was aligned separately to the Pilon assembly using BWA 0.7.17.
+
+bwa index ../input_data/HP126_assembly.fasta 
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516459_1.fastq.gz $PROJDIR/SRR24516459_2.fastq.gz > $STORAGE/HP126_RNA_align_c.sam &
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516460_1.fastq.gz $PROJDIR/SRR24516460_2.fastq.gz > $STORAGE/HP126_RNA_align_b.sam &
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516461_1.fastq.gz $PROJDIR/SRR24516461_2.fastq.gz > $STORAGE/HP126_RNA_align_a.sam &
+
+wait
+
+Samtools was then used as described in the Pilon section to convert the sam output to an indexed bam file.
+
+
+
+
+
 
 
 
