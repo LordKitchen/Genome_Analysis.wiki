@@ -113,6 +113,38 @@ java -jar $PILON_HOME/pilon.jar --genome ../input_data/HP126_flye_assembly.fasta
 
 A quick preliminary quality control was made for both the HP126 and DV3 polished assemblies. They were compared with the initially provided reference genomes using BLASTn. Both comparisons yielded a 99% identity and an E-value of 0. Indicating that the assembly may be of high quality.
 
+## Assembly Quality control
+
+### MUMmerplot
+
+MUMmer 4.0.0 was used. The nucmer comparer was used to compare the assembly to a known and finished assembly reference from the article.
+
+nucmer --delta ../temp_files/HP126_mummer.delta --threads 2 ../input_data/HP126_genome.fasta ../input_data/HP126.fasta
+
+The output delta file was then forwared to mummerplot, using the settings --filter and -l to only display the best alignments and format the plot toward a clear diagonal.
+
+mummerplot --filter -R ../input_data/HP126_genome.fasta -Q ../input_data/HP126.fasta -l -p HP126_mummerplot ../temp_files/HP126_mummer.delta
+
+![HP126_mummerplot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/2d208a3e-27ea-4bba-acd0-32a148ac2c88)
+
+![DV3_mummerplot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/be8edf7c-6144-4c7e-aad4-0ebab253e49b)
+*Figure 3: Shows the mummerplots for the HP126 strain (above) and the DV3 strain (below).
+
+### QUAST
+
+QUAST 5.0.2 was used to obtain a quality report for the assemblies compared to their known and finished respective references from the article. 
+
+python /sw/bioinfo/quast/5.0.2/rackham/bin/quast.py \
+-o ../main_output/quast/HP126 \
+-R ../input_data/HP126_genome.fasta \
+-t 2 \
+../input_data/HP126.fasta
+
+
+
+
+
+
 
 
 
