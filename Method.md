@@ -175,7 +175,7 @@ prokka \
 
 # RNA Mapping
 
-Each strain has three transcriptomic analysis results, in two files for each, one forward and one reverse. These are Illumina short reads for RNA. Each of the Illumina files was aligned separately to the Pilon assembly using BWA 0.7.17.
+Each strain has three transcriptomic analysis results, in two files for each, one forward and one reverse. These are Illumina short reads for RNA. Each of the Illumina files was aligned separately to the Pilon assembly using BWA 0.7.17. To create a reference, the HP126 and DV3 assemblies were also aligned to the R7 wildtype RNA reads. This reference permitts comparison between the expression levels for both mutants in a similar vein to figures 4 and 5 of the paper.
 
 bwa index ../input_data/HP126_assembly.fasta 
 
@@ -184,6 +184,12 @@ bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516459_1.fastq.gz $PROJ
 bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516460_1.fastq.gz $PROJDIR/SRR24516460_2.fastq.gz > $STORAGE/HP126_RNA_align_b.sam &
 
 bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516461_1.fastq.gz $PROJDIR/SRR24516461_2.fastq.gz > $STORAGE/HP126_RNA_align_a.sam &
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516462_1.fastq.gz $PROJDIR/SRR24516462_2.fastq.gz > $STORAGE/HP126_RNA_align_R7_c.sam &
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516463_1.fastq.gz $PROJDIR/SRR24516463_2.fastq.gz > $STORAGE/HP126_RNA_align_R7_b.sam &
+
+bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516464_1.fastq.gz $PROJDIR/SRR24516464_2.fastq.gz > $STORAGE/HP126_RNA_align_R7_a.sam &
 
 wait
 
