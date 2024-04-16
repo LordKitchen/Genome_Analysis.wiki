@@ -195,6 +195,36 @@ wait
 
 Samtools was then used as described in the Pilon section to convert the sam output to an indexed bam file.
 
+# Feature Counting
+
+Htseq 2.0.2 was used to count the features for the 12 different RNA alignments previously obtained from the BWA step. Htseq-count was used with the feature type -t CDS, as we're observing coding sequences. The id attribute selected was -i ID and since the BWA data is paired-end, the order -r was set as "pos" since that is the sorting employed by samtools sort in the previous step. Beganovic *et al* used the FeatureCounts setting -s = 1, meaning that only the forward RNA strand was investigated, so -s 1 was also used in Htseq.
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_a.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_a.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_b.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_b.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_c.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_c.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_R7_a.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_R7_a.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_R7_b.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_R7_b.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/HP126_RNA_align_sorted_R7_c.bam $ANNOTATION/HP126_prokka.gff > ../main_output/HP126_htseq_R7_c.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/DV3_RNA_align_sorted_a.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_a.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/DV3_RNA_align_sorted_b.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_b.txt &
+
+htseq-count -t CDS -f bam -s yes -t ID -r pos $RNA/DV3_RNA_align_sorted_c.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_c.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/DV3_RNA_align_sorted_R7_a.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_R7_a.txt &
+
+htseq-count -t CDS -f bam -s yes -i ID -r pos $RNA/DV3_RNA_align_sorted_R7_b.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_R7_b.txt &
+
+htseq-count -t CDS -f bam -s yes -t ID -r pos $RNA/DV3_RNA_align_sorted_R7_c.bam $ANNOTATION/DV3_prokka.gff > ../main_output/DV3_htseq_R7_c.txt &
+
+wait
+
 
 
 
