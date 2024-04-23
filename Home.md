@@ -66,7 +66,7 @@ Designated times in hours are mainly meant to estimate the amount of time person
 | 09/04 | Annotation                  | PROKKA           | 4h             |     Complete   |
 | 12/04 | RNA Mapping      **             | BWA              | 10h            |   Complete     |
 | 12/04 | Read Counting **            | HTseq            | 4h             |     Complete   |
-| 16/04 | DE analysis    *            | DESeq2-R         | 8h             |        |
+| 16/04 | DE analysis    *            | DESeq2-R         | 8h             |     Complete   |
 | 19/04 | Comparative Genomics        | BLASTn           | 3h             |        |
 | 02/05 | DEADLINE Mapping            | Github           | 5h             |        |
 | 06/05 | DEADLINE Counting           | Github           | 5h             |        |
