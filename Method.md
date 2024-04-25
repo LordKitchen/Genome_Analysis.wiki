@@ -196,6 +196,7 @@ wait
 Samtools was then used as described in the Pilon section to convert the sam output to an indexed bam file.
 
 # Feature Counting
+## Htseq
 
 Htseq 2.0.2 was used to count the features for the 12 different RNA alignments previously obtained from the BWA step. Htseq-count was used with the feature type -t CDS, as we're observing coding sequences. The id attribute selected was -i ID and since the BWA data is paired-end, the order -r was set as "pos" since that is the sorting employed by samtools sort in the previous step. Beganovic *et al* used the FeatureCounts setting -s = 1, meaning that only the forward RNA strand was investigated, so -s 1 was also used in Htseq.
 
@@ -225,8 +226,76 @@ htseq-count -t CDS -f bam -s yes -t ID -r pos $RNA/DV3_RNA_align_sorted_R7_c.bam
 
 wait
 
+12 files in total were obtained.
+
+-HP126 condition a counts
+-HP126 condition b counts
+-HP126 condition c counts
+
+-R7 to HP126 condition a counts
+-R7 to HP126 condition b counts
+-R7 to HP126 condition c counts
+
+-DV3 condition a counts
+-DV3 condition b counts
+-DV3 condition c counts
+
+-R7 to DV3 condition a counts
+-R7 to DV3 condition b counts
+-R7 to DV3 condition c counts
+
+where the R7 counts are from the R7 RNA aligned to either the HP126 or DV3 assemblies and annotations
 
 
+## DESeq2
+
+The main analysis was done using the R package DESeq2 obtained from BiocManager 3.18 in Rstudio. 
+
+Two DESeq2 datasets were made from the data, one dataset for the comparison between HP126 and R7 expression and another for comparing DV3 to R7 expression. A direct comparison between the two mutants was not made, since the respective annotations employ fundamentally different tags and labels.
+
+HP126Table <- data.frame(sampleName = HP126Files,
+                          fileName = HP126Files,
+                          condition = HP126Condition)
+HP126Table$condition <- c("HP126", "HP126", "HP126", "R7", "R7", "R7")
+
+A results table for each dataset was produced using the DESeq2 command "results()". Using the result table, the datasets were filtered to exclude all features with a p-value above 0.05. 
+
+### Heatmap
+
+A heatmap showing the highest log2fold difference between a mutant and the wildtype R7 was made using pheatmap with normtransformed DESeq2 data. Two maps were made for each mutant, one for the top 20, and another for the top 21 to 40 features in terms of log2fold change.
+
+log2FC_values <- resH_filtered$log2FoldChange
+select <- order(abs(log2FC_values), decreasing=TRUE)[1:20]
+
+#Heatmap
+df <- as.data.frame(colData(ddsHP126_filtered))
+pheatmap(assay(ntdH)[select,], cluster_rows=FALSE, show_rownames=TRUE,
+         cluster_cols=FALSE, annotation_col=df)
+
+
+### Volcano plots
+
+A simple volcano plot was made for each mutant using ggplot2. The script can be found in the DESeq2 rscript in this github.
+
+### MA plots
+
+An MA plot was made for each mutant, the datasets were log fold change shrunk "lfcshrink" using the *apeglm* method for shrinkage (Zhu *et al* 2018). 
+
+# Synteny
+
+To determine synteny, the assemblies were blasted against the R7 reference and themselves with 99% identity threshold, as employed in Beganovic *et al* 2023. The three result tables were forwarded to Artemis Comparison Tool, where a standard synteny comparison graph was made. 
+
+#Compare HP126 with reference genome using 99% identity threshold
+blastn -query ../input_data/HP126.fasta -db R7_db -out ../main_output/HP126_vs_reference.txt \
+       -perc_identity 99 -outfmt 6
+
+#Compare DV3 with reference genome using 99% identity threshold
+blastn -query ../input_data/DV3.fasta -db R7_db -out ../main_output/DV3_vs_reference.txt \
+       -perc_identity 99 -outfmt 6
+
+#Compare genome1 with genome2 using 99% identity threshold
+blastn -query ../input_data/HP126.fasta -db DV3_db -out ../main_output/HP126_vs_DV3.txt \
+       -perc_identity 99 -outfmt 6
 
 
 
