@@ -24,7 +24,50 @@
 
 *Figure 7: MA plots for HP126 (upper) and DV3 (lower) obtained through LFC shrinking of the data, using the apelgm method*
 
+
+| Annotation                                 | HP126 (log2fold) | DV3 (log2fold) | Statistically significant |
+|--------------------------------------------|------------------|----------------|---------------------------|
+| alpha-keto acid dehydrogenase complex      |     -4.5         |     -2.5       | No                        |
+| 1,2-Phenylacetyl-CoA epoxidase, subunit E  |     -2.9         |     -1.0       | No                        |
+| 1,2-Phenylacetyl-CoA epoxidase, subunit D  |     -5.3         |     -2.0       | No                        |
+| 1,2-Phenylacetyl-CoA epoxidase, subunit C  |     -0.9         |     -0.9       | No                        |
+| Phenylacetate-CoA ligase                   |     1.5          |     2          | No                        |
+| Coenzyme A biosynthesis protein CoaBC      |     -0.9         |     -1.3       | No                        |
+| Propionyl-CoA carboxylase beta chain       |     1.8          |     1.0        | No                        |
+| Branched-chain-amino-acid aminotransferase |     0.3          |     0.6        | No                        |
+| Crotonyl-CoA hydratase                     |     0.7          |     0.8        | No                        |
+| Valine dehydrogenase                       |     1.7          |     2.4        | No                        |
+| 3-hydroxybutyryl-CoA dehydrogenase         |     -0.2         |     0.2        | No                        |
+| Methylmalonyl-CoA mutase                   |     0.7          |     1.8        | No                        |
+| 3-hydroxybutyryl-CoA dehydrogenase         |     -1.1         |     0.7        | No                        |
+
+*Table 1: This is a table based on Table 2 of Beganovic et al 2023 which compares the log2 fold expression of genes associated with CoA thioester metabolism to the wildtype R7. It also indicates whether a feature is significant (p-value < 0.05).*
+
 # Synteny
+
+![HP126_vs_R7_mummerplot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/eb64d591-fa1c-4199-b0f2-339d2681b883)
+
+![DV3_vs_R7_mummerplot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/95602fcc-ae19-472f-9eba-d57f97c33415)
+
+![HP126_vs_DV3_mummerplot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/9260e2e4-57c3-4bd2-b6e9-ba05b6433212)
+
+*Figure 8: MUMmerplot alignments for the two assemblies for synteny comparison. A: Alignment comparison between the R7 wildtype and the HP126 mutant. B: Alignment comparison between the R7 wildtype and the DV3 mutant. C: Alignment comparison between the HP126 mutant and the DV3 mutant.*
+
+![syntenyHP126](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/91bda6c1-6934-4a2a-a21d-3add7ffb200f)
+
+![syntenyDV3](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/68a7d557-3fec-4fec-b377-187921eac506)
+
+![syntenyBig](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/33334fcf-c439-487d-923a-dea278ef80c7)
+
+*Figure 9: Artemis Comparisons for the HP126 and DV3 mutants and the R7 wildtype. Red indicates a direct match, while blue indicates an inverted region. A: Synteny comparison between HP126 (upper) and R7 (lower). B: Synteny comparison between DV3 (upper) and R7 (lower). C: Synteny comparison between DV3 (upper) and HP126 (lower).*
+
+
+
+
+
+
+
+
 
 
 
