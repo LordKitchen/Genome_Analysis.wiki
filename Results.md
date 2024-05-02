@@ -22,7 +22,7 @@ Another notable gene is the DrrA gene (4 B), encoding for Daunorobucin resistanc
 
 Much like the HP126 comparison, the OxyS gene shows a large log2 difference in expression. Unlike the HP126 mutant, this result seems more plausible since the key difference between DV3 and HP126 is the removal of the oxytetracyline cluster, making it plausible for genes such as OxyS which are essential in its production becoming downregulated.
 
-The chaplin A and D genes are highly downregulated (Figure 5A) which does correspond to an observed difference made in the paper between the wildtype and the two mutants. HP126 and its derived DV3 mutant are unable to form into dense pellets which would otherwise make oxytetracyline production harder. The paper speculates that the downregulation of Chaplins could have contributed to this morphological difference, as they are proteins involved in the formation of hyphae. 
+The chaplin A and D genes are highly downregulated (Figure 5A) which does correspond to an observed difference made in the paper between the wildtype and the two mutants. HP126 and its derived DV3 mutant are unable to form into dense pellets which would otherwise make oxytetracyline production harder. The paper speculates that the downregulation of Chaplins could have contributed to this morphological difference, as they are proteins involved in the formation of hyphae. The "extracellular small neutral protease" in figure 4 for the HP126 mutant could also be one such protein. 
 
 ![hp126_volcano](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/5959efc3-1629-408f-b3a8-7f5b5626d691)
 
@@ -61,6 +61,13 @@ Table 2 of Beganovic *et al* 2023 was replicated (Table 1) with the purpose of i
 
 ## Summary of features
 
+The volcano plots in figure 6 shows that the top features in the heatmaps for HP126 and DV3 are well outside the middle of the volcano and can therefore be considered significant and relevant. Furthermore, the shape of the volcano plots in figure 6 and the MA plots in figure 7 show that the genes have been normalized correctly and do not have a strange distribution to them. The genes in the MA plots cluster near y=0 while in the volcano plots they cluster near y = 0 and x = 0.
+
+While most of the features with the highest log2 fold values are either hypothetical proteins or seemingly unrelated to oxytetracyline production (such as guanine permease), there were some, such as OxyS and Chaplin A and D which could be associated with oxytetracycline production and the results found in Beganovic *et al* 2023. It is possible that the expression of more unrelated genes such as guanine permease does differ between the mutants and R7, due to the mutagenesis process behind industrial overproducers such as HP126 largely being a black box of information. 
+
+A comparison between HP126 and DV3 was not possible due to the annotation using fundamentally different systems. The annotated locus tags were different in naming, numbering and position, making it impossible to do a direct comparison between the mutants without re-doing much of the analysis pipeline. While barely any features in figures 4 and 5 were shared by the two mutants (with OxyS being a notable exception), the most likely explanation for that difference is that most of the features were pruned for not being statistically significant enough. This is probably why chaplins A and D did not appear in the heatmap for HP126 as they were not significant enough.
+
+
 
 # Synteny
 
@@ -80,6 +87,11 @@ Table 2 of Beganovic *et al* 2023 was replicated (Table 1) with the purpose of i
 
 *Figure 9: Artemis Comparisons for the HP126 and DV3 mutants and the R7 wildtype. Red indicates a direct match, while blue indicates an inverted region. A: Synteny comparison between HP126 (upper) and R7 (lower). B: Synteny comparison between DV3 (upper) and R7 (lower). C: Synteny comparison between DV3 (upper) and HP126 (lower).*
 
+The largest and therefore most visible difference in synteny between R7 and the two mutants is a large inversion which can be seen in Figure 3A of the paper, where regions 3 and 5 switch places and are inverted. This inversion can be seen clearly in both Figure 8A-B and Figure 9A-B meaning that the assembly and Blastn comparisons seem to have been sucessful. The synteny comparison between HP126 and DV3 in Figure 8C and Figure 9C show that the genomes are virtually identical, which corresponds to the main difference between the two mutants being the removal of the oxytetracycline cluster, a region too small to be easily observed in MUMmerplot or ACT. 
+
+# Overall Discussion
+
+While 
 
 
 
