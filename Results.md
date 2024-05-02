@@ -1,16 +1,28 @@
 # Feature expression analysis
 
+## Analysis of HP126 features
+
 ![heatmap_HP126](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/a3990e0b-2e0f-485b-8408-0ea0daba968d)
 
 ![heatmap_HP126_2](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/45f1cadd-6f41-4aed-845d-afccafbd7040)
 
 *Figure 4: Heatmaps of log2fold expression for the HP126 mutant compared to the R7 wildtype. The upper map shows the top 20 features with the highest log2fold absolute value, while the lower map shows the top 21 to 40 features.*
 
+The biggest distinguishing feature between the HP126 mutant and the wildtype appears to be the expression of anhydrotetracycline hydroxylase (OxyS) which has a log2 fold difference of 10 (Figure 4 A). The OxyS gene appears to therefore not be expressed in HP126. The anhydrotetracycline from OxyS is important for the final conversion of pretetramide to oxytetracycline, making this a confusing result since it would indicate that a wildtype strain is outperforming the mutant strain specifically used for industrial oxytetracyline production. 
+
+Another notable gene is the DrrA gene (4 B), encoding for Daunorobucin resistance, which is much more highly expressed in the wildtype strain. This could indicate that the wildtype has either developed a more active resistance against the antibiotic, or that the mutagenenesis process for HP126 has rendered the resistance gene more dormant, though this is only a guess.
+
+
+## Analysis of DV3 features
+
 ![heatmap_DV3](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/ab7f2d06-ac04-4555-a7e9-2ddc22585dcb)
 ![heatmap_DV3_2](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/f1990356-06bf-42dc-84d5-0d265d1f063b)
 
 *Figure 5: Heatmaps of log2fold expression for the DV3 mutant compared to the R7 wildtype. The upper map shows the top 20 features with the highest log2fold absolute value, while the lower map shows the top 21 to 40 features.*
 
+Much like the HP126 comparison, the OxyS gene shows a large log2 difference in expression. Unlike the HP126 mutant, this result seems more plausible since the key difference between DV3 and HP126 is the removal of the oxytetracyline cluster, making it plausible for genes such as OxyS which are essential in its production becoming downregulated.
+
+The chaplin A and D genes are highly downregulated (Figure 5A) which does correspond to an observed difference made in the paper between the wildtype and the two mutants. HP126 and its derived DV3 mutant are unable to form into dense pellets which would otherwise make oxytetracyline production harder. The paper speculates that the downregulation of Chaplins could have contributed to this morphological difference, as they are proteins involved in the formation of hyphae. 
 
 ![hp126_volcano](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/5959efc3-1629-408f-b3a8-7f5b5626d691)
 
@@ -23,6 +35,8 @@
 ![MA_DV3_fil](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/188af0fa-003f-41f2-9ea5-0b3fa853f812)
 
 *Figure 7: MA plots for HP126 (upper) and DV3 (lower) obtained through LFC shrinking of the data, using the apelgm method*
+
+## Analysis of CoA thioester producing gene expression
 
 
 | Annotation                                 | HP126 (log2fold) | DV3 (log2fold) | Statistically significant |
@@ -42,6 +56,11 @@
 | 3-hydroxybutyryl-CoA dehydrogenase         |     -1.1         |     0.7        | No                        |
 
 *Table 1: This is a table based on Table 2 of Beganovic et al 2023 which compares the log2 fold expression of genes associated with CoA thioester metabolism to the wildtype R7. It also indicates whether a feature is significant (p-value < 0.05).*
+
+Table 2 of Beganovic *et al* 2023 was replicated (Table 1) with the purpose of investigating whether a similar difference in the expression of CoA thioester components between HP126 and DV3 could be found in my own analysis. The lack of oxytetracyline production in DV3 results in an increase of CoA esters that are not used during oxytetracycline production and therefore a major difference in the expression of genes encoding its production compared to HP126. Table 1 did not show any comparable results and none of the genes were significant (p-value < 0.05) which means that the data quality is too poor for any analysis to be made.
+
+## Summary of features
+
 
 # Synteny
 
