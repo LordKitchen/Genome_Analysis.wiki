@@ -67,7 +67,7 @@ While most of the features with the highest log2 fold values are either hypothet
 
 A comparison between HP126 and DV3 was not possible due to the annotation using fundamentally different systems. The annotated locus tags were different in naming, numbering and position, making it impossible to do a direct comparison between the mutants without re-doing much of the analysis pipeline. While barely any features in figures 4 and 5 were shared by the two mutants (with OxyS being a notable exception), the most likely explanation for that difference is that most of the features were pruned for not being statistically significant enough. This is probably why chaplins A and D did not appear in the heatmap for HP126 as they were not significant enough.
 
-
+Concering the anhydrotetracycline gene expression, there are several possible explanations for its lack of expression in the HP126 mutant. One possible explanation is that the Prokka annotation was insufficient and incorrectly labeled the feature for both mutants, issues with annotation are further discussed in the Overall discussion. A second explanation is that there is an as-of-yet unknown reason for why this gene actually is underexpressed in the hyperproducing strain, despite supposedly being important for the final step of oxytetracycline synthesis. Since OxyS is not discussed or documented in Beganovic *et al* 2023, there is little information to work from.
 
 # Synteny
 
