@@ -77,6 +77,8 @@ multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
 
 *Figure 2: Shows the length distribution after trimming for all the 8 files. The main reads visible in the graph are the paired reads, the unpaired reads are too rare to be clearly distinguishable from 0.*
 
+The mean quality scores for all paired reads is above 25, which is good. The sequence lengths for the paired forward reads are mostly between 280-300 bp which is good. While the lengths for the reverse paired reads is not ideal, between 200-260 bp, they are still long enough and should be of high phred score quality.
+
 # Genome Assembly
 
 ## De novo assembly of nanopore reads
