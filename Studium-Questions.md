@@ -109,3 +109,50 @@ Good assemblies should have large N50 values and small L50 values. They are a go
 A third measure is the number of mismatches between the assembled sequences and the reads. If there are many mismatches present, the assembly quality is likely poor.
 
 ### 22
+
+Figure 3 shows that the reference matches well to the assemblies, the only parts not matching being the two shorter contigs, especially for HP126. The full aseemblies are also approximately 1 million bp shorter than the reference. The contig cumulative lengths of aligned contigs is also slightly different. These differences can be explained by the fact that no plasmid was present in the DNA data used for assembly, while the reference does contain the plasmid. Furthermore, the paper used a different assembler, Canu, which could also explain the differences in contigs.
+
+### 23
+
+I think it is both better and worse in some aspects. My short reads were likely not trimmed very well, with me using a very libera quality and minlength treshold that might have resulted in a worse quality assembly. I also did not do any calibrating in the Flye or Pilon assemblers, which might have allowed for better results. However, Flye is a newer and more intuitive assembler compared to Canu, which means that my long read assembly might be superior to the reference simply because I used a better tool.
+
+### 29
+
+Structural annotation answers the question of "where" in the assembly a specific feature is in. This step identifies where potential protein coding genes are, repeat regions, sRNA, tRNA, rRNA etc. 
+
+Functional annotation answers the question of "what" a feature does. So when a feature such as a coding gene has been identified, the goal of functional annotation is to ascertain what it actually does and compare it to some available database reference.
+
+### 30
+
+PROKKA is a quick prokaryotic genome annotator so in this case it only annotates protein coding genes, rRNA, tRNA and tmRNA. The proteins seem to be annotated by translating the open reading frames to AA sequences, and comparing to known database proteins.
+
+Since no reference is employed and the annotator is essentially operating blindly, some genes that are less universal among bacteria are likely to be less reliably annotated.
+
+### 31
+
+For HP126
+
+CDS: 7630
+rRNA: 21
+tRNA: 90
+tmRNA: 1
+
+For DV3
+
+CDS: 7645
+rRNA: 21
+tRNA: 90
+tmRNA: 1
+
+The authors found 8512 features to annotate, nearly 1000 more compared to mine, while also using PROKKA. One explanation is that I did not include the plasmid in my assembly, and therefore fewer features were present to be annotated. Another reason could be that the authors used an actual reference to compare with in PROKKA, though this is likely more impactful for the amount of hypothetical proteins identified. One occasion where annotation was different is the annotation of the alpha-keto acid dehydrogenase complex, which the paper identified as three different subunits (Table 2) while my annotation identified all three as the same feature. 
+
+### 32
+
+Because eukaryotic genomes are extremely messy and filled with transposons, microsatellites and introns. There is also the issue of splicing, making it even more difficult to distinguish what exactly codes for a protein and what the protein is. It is often not enough to merely have an ORF.
+
+### 33
+
+For the HP126, it is 4136 out of 7747 features. A similar proportion exists in DV3. The reason is because PROKKA can identify that they are genes, due to finding an ORF, but is unable to accurately match them to any known protein or feature. Therefore it is merely "hypothetical". Considering that the paper contains far fewer hypothetical proteins (2757 out of 8512), it is likely to be an annotation problem. The easiest method to reduce the number is to provide a reference to PROKKA, in this case either an evolutionarily similar protein or the R7 reference. 
+
+
+
