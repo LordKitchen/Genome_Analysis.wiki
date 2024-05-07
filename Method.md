@@ -73,13 +73,16 @@ fastqc ../input_data/* -o ../main_output/$OUTPUT
 
 multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
 
+![fastqc_per_base_sequence_quality_plot](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/10ce7be1-9f5b-4198-90c2-78d7e4fe5411)
+
+
 ![fastqc_sequence_length_distribution_plot (1)](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/1fda9852-d3f5-4066-a6d3-7295c1ea6edf)
 
-*Figure 2: Shows the length distribution after trimming for all the 8 files. The main reads visible in the graph are the paired reads, the unpaired reads are too rare to be clearly distinguishable from 0.*
+*Figure 2: Upper: Shows the MEAN phred quality score for each position for the different files. The four curves with the lowest quality are for the unpaired reads and therefore not relevant to this work. Lower: Shows the length distribution after trimming for all the 8 files. The main reads visible in the graph are the paired reads, the unpaired reads are too rare to be clearly distinguishable from 0.*
 
 The mean quality scores for all paired reads is above 25, which is good. The sequence lengths for the paired forward reads are mostly between 280-300 bp which is good. While the lengths for the reverse paired reads is not ideal, between 200-260 bp, they are still long enough and should be of high phred score quality.
 
-The individual fastqc files and the multiqc file can be found in: data/fastqc/main_output/trim_20_min_200
+The individual fastqc files and the multiqc file can be found in: data/fastqc/main_output/trim_20_min_70
 # Genome Assembly
 
 ## De novo assembly of nanopore reads
