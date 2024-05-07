@@ -19,7 +19,7 @@ fastqc /crex/proj/uppmax2024-2-7/Genome_Analysis/2_Beganovic_2023/DNA_reads/shor
 
 *Figure 1: Quality scores for the DV3 forward reads (above) and DV3 reverse reads (lower).*
 
-These scores are the main way to determine how the trimmomatic trimming should proceed. My priorities for the trimming are to obtain as many reads as possible with a length close to the original 300 bp and also a quality above 20.
+These scores are the main way to determine how the trimmomatic trimming should proceed. My priorities for the trimming are to obtain as many reads as possible with a length close to the original 300 bp and also a quality above 20. The full fastqc files can be found in data/fastqc/main_output/pre-trim
 
 ## Trimmomatic Trimming
 
@@ -79,6 +79,7 @@ multiqc ../main_output/$OUTPUT -o ../main_output/$OUTPUT -f
 
 The mean quality scores for all paired reads is above 25, which is good. The sequence lengths for the paired forward reads are mostly between 280-300 bp which is good. While the lengths for the reverse paired reads is not ideal, between 200-260 bp, they are still long enough and should be of high phred score quality.
 
+The individual fastqc files and the multiqc file can be found in: data/fastqc/main_output/trim_20_min_200
 # Genome Assembly
 
 ## De novo assembly of nanopore reads
