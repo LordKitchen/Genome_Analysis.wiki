@@ -158,8 +158,10 @@ L50 = 1
 #Misassemblies = 0
 #Mismatches per 100 kbp = 0.18
 
+More statistics, including Nx plots and GC plots can be found under data/assembly_quality/main_output
+
 ### Evaluation
-Both mummerplots show good and contigous alignments with their respective references, there are some interesting differences between HP126 and DV3, such as there not any match in the second longest contig. This is, however, not visible on the QUAST report where all contigs are aligned correctly for both HP126 and DV3.
+Both MUMmerplots show good and contigous alignments with their respective references, there are some interesting differences between HP126 and DV3, such as there not any match in the second longest contig. This is, however, not visible on the QUAST report where all contigs are aligned correctly for both HP126 and DV3.
 
 The reports show very good N50 and L50 values for both assemblies, along with no misassemblies and a very low density of mismatches. A difference between HP126 and DV3 here is that the genome fraction for HP126 is 90.5%, while it is 80.8 % for DV3.
 
