@@ -254,7 +254,7 @@ where the R7 counts are from the R7 RNA aligned to either the HP126 or DV3 assem
 
 ## DESeq2
 
-The main analysis was done using the R package DESeq2 obtained from BiocManager 3.18 in Rstudio. 
+The main analysis was done using the R package DESeq2 obtained from BiocManager 3.18 in Rstudio. These results can be found under the "results" section of this wiki.
 
 Two DESeq2 datasets were made from the data, one dataset for the comparison between HP126 and R7 expression and another for comparing DV3 to R7 expression. A direct comparison between the two mutants was not made, since the respective annotations employ fundamentally different tags and labels.
 
