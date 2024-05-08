@@ -152,7 +152,83 @@ Because eukaryotic genomes are extremely messy and filled with transposons, micr
 
 ### 33
 
-For the HP126, it is 4136 out of 7747 features. A similar proportion exists in DV3. The reason is because PROKKA can identify that they are genes, due to finding an ORF, but is unable to accurately match them to any known protein or feature. Therefore it is merely "hypothetical". Considering that the paper contains far fewer hypothetical proteins (2757 out of 8512), it is likely to be an annotation problem. The easiest method to reduce the number is to provide a reference to PROKKA, in this case either an evolutionarily similar protein or the R7 reference. 
+For the HP126, it is 4136 out of 7747 features. A similar proportion exists in DV3. The reason is because PROKKA can identify that they are genes, due to finding an ORF, but is unable to accurately match them to any known protein or feature. Therefore it is merely "hypothetical". Considering that the paper contains far fewer hypothetical proteins (2757 out of 8512), it is likely to be an annotation problem. The easiest method to reduce the number is to provide a reference to PROKKA, in this case either an evolutionarily similar bacteria or the R7 reference. 
+
+### 34
+
+In this specific case, the annotation can be compared with the public annotation from the paper, though that annotation might also contain its own issues. Visualizing the annotation might allow a human eye to find inconsistensies that PROKKA did not uncover. The number of identified features and genes is a good metric, since an annotation might generally be very good, but if it is missing many parts of the genome, important information might be lost. BUSCO can be used for highly conserved genes, though it is biased against species specific ones.
+
+Regarding function, the features assigned by the annotator can be checked with the databases, in case a feature that probably shouldn't be present in the organism is present, or a feature we know should exist in the organism isn't present. This could be a marker gene for the strain that is missing. 
+
+### 39
+
+Sam files are alignment files containing information on a genomic alignment. All alignment sections contain 11 mandatory fields of information outlining information such as query sequence, reference sequence, MAPping quality, ASCII quality, the alignment in CIGAR format etc. A bam file contains exactly the same information, but is binary compressed - meaning it is unreadable to humans but also much smaller. Since most software is able to receive bam files as input, there is little reason to keep sam files since they are considerably larger. 
+
+### 40
+
+Approximately 95% of the reads on average seem to map back to the assembly. This is likely because the organism is prokaryotic and therefore easier to map compared to an eukaryote. Furthermore, the missing 5% could be that the assembly does not include the pDNA, while the RNA reads do include mRNA from the plasmid. 
+
+### 41
+
+It could for instance be caused by false correlations, such as there being different GC content depending on the sequencing lane employed or the date the sequencing was done. So if the HP126 transcripts were all read on day 1, while all DV3 transcripts were read on day 2, there could be a correlation in the mapping thanks to the dates. Since we're dealing with chromosomal DNA, there could be transcripts from plasmids that are not mapped, due to the genes not being present in the chromosome. There are also issues with differing isoforms and introns, which could cause the transcript reads to not map properly. When dealing with heterozygous genes, there could also be issues due to only one of the genes being expressed, meaning that the other heterolog is not counted.
+
+These issues are worse when working with eukaryotes, due to having to account for introns (reads covering intron boundaries), alternative splicing and a much larger genome. Alternative splicing is especially difficult since it is possible that there are different mRNA isoforms which cannot easily be mapped to the genome. 
+
+### 42
+
+If there are some variations between the reads and the target genome, it could be that the reads cannot identify the genome when aligning. A major problem is that repetitive and other intergenic regions are generally hard to align. This becomes especially difficult when dealing with Illumina short read sequences, where it is nearly impossible to determine where in a repetitive region a 300 bp read should be mapped to. This is less of a problem with long-read sequences, due to them often being long enough to cover an entire intergenic region. However, long reads suffer instead from a lower base quality, making it more likely for reads to fail due to a base being incorrect in the read. 
+
+RNA also causes a problem, due to there never being a 1:1 match between transcriptome and genome, or alternative splicing in eukaryotes. 
+
+### 43
+
+I dont really have any major read coverage differences for my bam files, so there is not much to discuss. Some more is covered in the next question.
+
+### 44
+
+There are not any major differences between any of the replicates in terms of coverage. The most consistent difference is that the HP126 and DV3 RNA reads mapping back to their own assemblies have a coverage above 95%, while the R7 RNA reads mapping to the HP126 and DV3 assembly have a coverage slightly below 95%, likely due to there being some small differences between the wildtype and mutants in terms of genetic content. 
+
+### 50
+![Rplot02](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/b5225dd2-67a8-42d4-8289-2f0794b39e9e)
+
+![Rplot03](https://github.com/LordKitchen/Genome_Analysis/assets/115065119/0258d07e-d88e-48fd-84f4-652d2d9e9e96)
+
+The majority of genes are not expressed, with most expressed genes being expressed between 1-100 counts. There is no good critieria for if a gene is expressed or not, but these histograms are normalized so the counts should be more reflective of expression. Something between 10-20 counts for a gene might be a decent preliminary estimate on expression. A p-value analysis is done through DESeq2 to improve the statistical significance of the dataset, and therefore obtain features more likely to actually be expressed.
+
+### 51
+
+The only part of my results that are directly measured with the article is the comparison between Table 1 in my results and Table 2 of the article. In this case, the results vary greatly and none of my expression values can be considered statistically significant. The main reason for the differing results is probably the lack of statistical significance. This is in turn probably caused by a poorer annotation compared to the paper, as previously discussed. 
+
+### 52
+
+For the most part the different samples are very similar in terms of expression counts, which is probably due to them belonging to the same organism. The biggest differences in expression are mainly in the 40 top features that are shown in the heatmaps, most of the other ~1500 statistically significant features do not differ greatly, as can be seen by the low log2 values in the volcano plots. 
+
+The three replicates are also similar, no major noticeable difference between the three. 
+
+### 53
+
+Selecting the p-value determines the statistical significance of a feature in the results. Since we can never know 100% if something is statistically significant, we need to estimate using the permutation test (p-value) using a specific treshold. The lower the p-value treshold, the more likely it is that something is statistically significant. For practicality, a treshold of 0.05 is often used (though 1 in 20 odds for the null hypothesis is not good). Lower p-value therefore means the remaining features are more likely to be significant, but we also have fewer features.
+
+### 54
+
+The q-value is used to measure the false discovery rate for a comparison. Unlike the p-value, it does not calculate the false positive rate but instead the false discovery rate. The false discovery rate being the proportion of all positive results being false positives. 
+
+Generally, the q-value is preferable to the p-value due to a q-value treshold of 0.05 also covering the false positive rate of the p-value. Using only the p-value would mean that 5% of the negatives would be labeled as positives, while this would be lower for the q-test.
+
+### 55
+
+My expression results were first sorted to remove all with a p-value above 0.05 to improve statistical power, then they were sorted under the absolute log2 fold expression, since I am interested in the features that are most differentially expressed between one of the mutants and the R7 wildtype.
+
+### 56
+
+Yes, a normalization step is always good to include, even if the samples are seemingly equal in distribution (which they weren't in my case), since there are likely differences in global expression levels or the sequencing lanes working differently that could cause biases we cannot account for. In this case, normalization would be done against the overall library size for the different counts, to ensure that libraries with more counts do not overrepresent the results. The expression of gene 5 in condition A should not overwhelm the expression of gene 5 in condition B!
+
+DESeq requires the input counts to not have been normalized, since it normalises automatically when creating the deseq dataset. It also normalizes the mean of normalized counts for each gene with the "results" function. 
+
+### 57
+
+Filtering for q-value instead of p-value would greatly limit the number of false discoveries in the data, though this would result in even fewer features to analyze. Using non-parametric models for the data such as bayesian models could also improve the statistical power, since we are in the end merely assuming that the counts are distributed in a negative binomial or Poisson distribution. Bayesian methods do not require this to be the case and are therefore more reliable. 
+
 
 
 
