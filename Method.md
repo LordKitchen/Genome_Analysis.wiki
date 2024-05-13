@@ -276,6 +276,7 @@ log2FC_values <- resH_filtered$log2FoldChange
 select <- order(abs(log2FC_values), decreasing=TRUE)[1:20]
 
 #Heatmap
+
 df <- as.data.frame(colData(ddsHP126_filtered))
 pheatmap(assay(ntdH)[select,], cluster_rows=FALSE, show_rownames=TRUE,
          cluster_cols=FALSE, annotation_col=df)
@@ -294,14 +295,17 @@ An MA plot was made for each mutant, the datasets were log fold change shrunk "l
 To determine synteny, the assemblies were blasted against the R7 reference and themselves with 99% identity threshold, as employed in Beganovic *et al* 2023. The three result tables were forwarded to Artemis Comparison Tool, where a standard synteny comparison graph was made. 
 
 #Compare HP126 with reference genome using 99% identity threshold
+
 blastn -query ../input_data/HP126.fasta -db R7_db -out ../main_output/HP126_vs_reference.txt \
        -perc_identity 99 -outfmt 6
 
 #Compare DV3 with reference genome using 99% identity threshold
+
 blastn -query ../input_data/DV3.fasta -db R7_db -out ../main_output/DV3_vs_reference.txt \
        -perc_identity 99 -outfmt 6
 
 #Compare genome1 with genome2 using 99% identity threshold
+
 blastn -query ../input_data/HP126.fasta -db DV3_db -out ../main_output/HP126_vs_DV3.txt \
        -perc_identity 99 -outfmt 6
 
