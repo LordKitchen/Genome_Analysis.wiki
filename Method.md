@@ -185,6 +185,8 @@ prokka \
 
 Each strain has three transcriptomic analysis results, in two files for each, one forward and one reverse. These are Illumina short reads for RNA. Each of the Illumina files was aligned separately to the Pilon assembly using BWA 0.7.17. To create a reference, the HP126 and DV3 assemblies were also aligned to the R7 wildtype RNA reads. This reference permitts comparison between the expression levels for both mutants in a similar vein to figures 4 and 5 of the paper.
 
+The RNA reads were also quickly evaluated using the same FASTQC to MultiQC pipeline as described above. The MultiQC result confirmed that all RNA reads had mean quality scores above 30 and that the majority were also of good length (slightly above 70bp)
+
 bwa index ../input_data/HP126_assembly.fasta 
 
 bwa mem ../input_data/HP126_assembly.fasta $PROJDIR/SRR24516459_1.fastq.gz $PROJDIR/SRR24516459_2.fastq.gz > $STORAGE/HP126_RNA_align_c.sam &
